@@ -229,7 +229,7 @@ body.locked #mute{display:none}
     <div class="feature"><a class="f-img" href="#interior"><img src="img/interior/08.jpg" alt="" loading="lazy"></a>
       <div class="f-txt"><div class="num">02</div><h3 data-t>Interior</h3><p data-t>Lobby, clinics, treatment and support spaces.</p><span class="meta" id="c-int"></span><a class="btn" href="#interior" data-t>View</a></div></div>
     <div class="feature"><a class="f-img" href="#sheets" style="background:#fff"><img src="img/sheets/03.jpg" alt="" loading="lazy" style="object-fit:contain;padding:12px"></a>
-      <div class="f-txt"><div class="num">03</div><h3 data-t>Final Sheets</h3><p data-t>Site plan, floor plans and exploded view of the final design.</p><span class="meta" id="c-sh"></span><a class="btn" href="#sheets" data-t>View</a></div></div>
+      <div class="f-txt"><div class="num">03</div><h3 data-t>Final Sheets</h3><p data-t>Site plan, floor plans, sections, elevations and exploded view of the final design.</p><span class="meta" id="c-sh"></span><a class="btn" href="#sheets" data-t>View</a></div></div>
   </div>
   <div class="band"><div class="wrap"><div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div><a class="btn" href="#interior" data-t>Take the tour</a></div></div>
 </section>
@@ -245,7 +245,7 @@ body.locked #mute{display:none}
 </div></section>
 
 <section class="page" id="p-sheets"><div class="wrap">
-  <div class="phead"><a class="back" href="#" data-t>← Home</a><h2 data-t>Final Sheets</h2><p data-t>Site plan, floor plans and exploded view of the final design.</p></div>
+  <div class="phead"><a class="back" href="#" data-t>← Home</a><h2 data-t>Final Sheets</h2><p data-t>Site plan, floor plans, sections, elevations and exploded view of the final design.</p></div>
   <div class="tabs" id="t-sheets"></div><div class="grid sheets" id="g-sheets"></div>
 </div></section>
 </main>
@@ -276,7 +276,7 @@ const I18N={
  ku:{"Cancer Hospital":"نەخۆشخانەی شێرپەنجە","Arch. Muhammad Mudhafer":"ئەندازیار محمد موزەفەر","Home":"سەرەکی","Exterior":"دەرەوە","Interior":"ناوەوە",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"نەخۆشخانەی چارەسەری شێرپەنجە، هەولێر. دیزاینی دەرەوە و ناوەوە.",
   "Explore the Project":"سەیری پڕۆژەکە بکە","Choose a section to see the design renders.":"بەشێک هەڵبژێرە بۆ بینینی وێنەکانی دیزاین.",
-  "← Home":"→ سەرەکی","Aerial views and entrances of the hospital.":"دیمەنی ئاسمانی و دەروازەکانی نەخۆشخانە.","Erbil · Oncology Centre":"هەولێر · سەنتەری شێرپەنجە","Departments":"بەشەکان","Every space was designed around calm, light and natural materials.":"هەموو شوێنێک بە ئارامی، ڕووناکی و کەرەستەی سروشتی دیزاین کراوە.","Design renders":"وێنەکانی دیزاین","Final Sheets":"شیتی فاینەڵ","Site plan, floor plans and exploded view of the final design.":"سایت پلان، پلانی نهۆمەکان و ئێکسپلۆدێد ڤیوی دیزاینی کۆتایی.","Site Plan":"سایت پلان","Floor Plans":"پلانی نهۆمەکان","Exploded View":"ئێکسپلۆدێد ڤیو","sheets":"شیت","View":"بینین","Take the tour":"دەست بە گەشتەکە بکە",
+  "← Home":"→ سەرەکی","Aerial views and entrances of the hospital.":"دیمەنی ئاسمانی و دەروازەکانی نەخۆشخانە.","Erbil · Oncology Centre":"هەولێر · سەنتەری شێرپەنجە","Departments":"بەشەکان","Every space was designed around calm, light and natural materials.":"هەموو شوێنێک بە ئارامی، ڕووناکی و کەرەستەی سروشتی دیزاین کراوە.","Design renders":"وێنەکانی دیزاین","Final Sheets":"شیتی فاینەڵ","Site plan, floor plans, sections, elevations and exploded view of the final design.":"سایت پلان، پلانی نهۆمەکان، سێکشن، ئیلیڤەیشن و ئێکسپلۆدێد ڤیوی دیزاینی کۆتایی.","Sections":"سێکشنەکان","Site Plan":"سایت پلان","Floor Plans":"پلانی نهۆمەکان","Exploded View":"ئێکسپلۆدێد ڤیو","sheets":"شیت","View":"بینین","Take the tour":"دەست بە گەشتەکە بکە",
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
   "Prepared by":"ئامادەکراوە لەلایەن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
@@ -284,7 +284,7 @@ const I18N={
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"مستشفى لعلاج الأورام والرعاية النهارية، أربيل. التصميم الخارجي والداخلي.",
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
-  "← Home":"→ الرئيسية","Aerial views and entrances of the hospital.":"مناظر جوية ومداخل المستشفى.","Erbil · Oncology Centre":"أربيل · مركز الأورام","Departments":"الأقسام","Every space was designed around calm, light and natural materials.":"صُمّم كل فضاء على أساس الهدوء والضوء والمواد الطبيعية.","Design renders":"صور التصميم","Final Sheets":"اللوحات النهائية","Site plan, floor plans and exploded view of the final design.":"المخطط العام ومخططات الطوابق والمنظور التفكيكي للتصميم النهائي.","Site Plan":"المخطط العام","Floor Plans":"مخططات الطوابق","Exploded View":"المنظور التفكيكي","sheets":"لوحة","View":"عرض","Take the tour":"ابدأ الجولة",
+  "← Home":"→ الرئيسية","Aerial views and entrances of the hospital.":"مناظر جوية ومداخل المستشفى.","Erbil · Oncology Centre":"أربيل · مركز الأورام","Departments":"الأقسام","Every space was designed around calm, light and natural materials.":"صُمّم كل فضاء على أساس الهدوء والضوء والمواد الطبيعية.","Design renders":"صور التصميم","Final Sheets":"اللوحات النهائية","Site plan, floor plans, sections, elevations and exploded view of the final design.":"المخطط العام ومخططات الطوابق والمقاطع والواجهات والمنظور التفكيكي للتصميم النهائي.","Sections":"المقاطع","Site Plan":"المخطط العام","Floor Plans":"مخططات الطوابق","Exploded View":"المنظور التفكيكي","sheets":"لوحة","View":"عرض","Take the tour":"ابدأ الجولة",
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
   "Prepared by":"إعداد","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
@@ -295,10 +295,10 @@ let lang=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(lan
 const tr=s=>(I18N[lang]&&I18N[lang][s])||s;
 
 // Galleries. Numbers = img/<dir>/NN.jpg
-const EXTERIOR=6, INTERIOR=16, SHEETS=6;
+const EXTERIOR=6, INTERIOR=16, SHEETS=9;
 // Final sheets (img/sheets/NN.jpg): titles stay in English, like the drawings
-const SHEET_TITLES=["Site Plan","Basement Plan","Ground Floor Plan","First Floor Plan","Second Floor Plan","Exploded View"];
-const SHEETS_TABS=[["All",null],["Site Plan",[1]],["Floor Plans",[2,3,4,5]],["Exploded View",[6]]];
+const SHEET_TITLES=["Site Plan","Basement Plan","Ground Floor Plan","First Floor Plan","Second Floor Plan","Exploded View","Sections A-A / B-B","Elevations South / North","Elevations East / West"];
+const SHEETS_TABS=[["All",[1,2,3,4,5,7,8,9,6]],["Site Plan",[1]],["Floor Plans",[2,3,4,5]],["Sections",[7]],["Elevations",[8,9]],["Exploded View",[6]]];
 const EXTERIOR_TABS=[["All",null],["Aerial",[3,4,6]],["Entrances",[1,2,5]]];
 const INTERIOR_TABS=[["All",[8,10,12,13,11,14,1,7,9,16,3,5,2,4,6,15]],
  ["Lobby & Reception",[8,10,12,13]],["Clinics",[1,7]],["Emergency",[11,14]],["Chemotherapy",[9,16]],
