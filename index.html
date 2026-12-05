@@ -73,7 +73,7 @@ body.menu-open{overflow:hidden}
 @media(max-width:560px){.nav a{padding:6px 8px;font-size:13px}.brand small{display:none}}
 /* hero */
 .hero{position:relative;height:min(78vh,640px);overflow:hidden;background:#222}
-.hero img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 18s ease-out forwards}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;animation:kb 18s ease-out forwards}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.65))}
 .hero .txt{position:absolute;inset:auto 0 0 0;color:#fff;padding:0 0 46px}
@@ -124,7 +124,7 @@ footer b{color:var(--ink)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* welcome */
 #welcome{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;overflow:hidden}
-#welcome .w-bg{position:absolute;inset:-20px;background:url(img/exterior/01.jpg) center/cover;filter:blur(3px) brightness(.55);transform:scale(1.08);animation:wz 9s ease-out forwards}
+#welcome .w-bg{position:absolute;inset:-20px;background:url(img/exterior/03.jpg) center 35%/cover;filter:blur(3px) brightness(.55);transform:scale(1.08);animation:wz 9s ease-out forwards}
 @keyframes wz{to{transform:scale(1)}}
 #welcome .w-in{position:relative;max-width:640px}
 #welcome .w-big{font-size:clamp(46px,11vw,92px);font-weight:700;letter-spacing:.03em;line-height:1.1;opacity:0;animation:up .9s ease-out .2s forwards}
@@ -171,7 +171,7 @@ body.locked #mute{display:none}
 
 <main>
 <section class="page" id="p-home">
-  <div class="hero"><img src="img/exterior/01.jpg" alt=""><div class="shade"></div>
+  <div class="hero"><img src="img/exterior/03.jpg" alt=""><div class="shade"></div>
     <div class="txt"><div class="wrap"><div class="bar"></div><h1 data-t>Cancer Hospital</h1><p data-t>Oncology and day-care hospital, Erbil. Exterior and interior design.</p></div></div>
   </div>
   <div class="wrap">
