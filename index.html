@@ -206,20 +206,26 @@ body.locked #mute{display:none}
 #intro .cr-sup{padding-inline-start:40px;border-inline-start:1px solid rgba(255,255,255,.2)}
 @media(max-height:640px){#intro svg{width:min(400px,70vw)}#intro .cr{bottom:12px}}
 @media(max-width:520px){#intro .cr-sup{padding:0;border:0}}
-/* scene 1: hadith; scene 2 (drawing + welcome) waits, paused, until #intro gets .s2 */
-#intro .hadith{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .8s,transform 1s}
+/* scene 1: drawing + welcome; scene 2: hadith + dua (its animations wait, paused, until #intro gets .s2) */
+#intro .hadith{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;text-align:center;padding:30px;transition:opacity .8s,transform 1s}
 #intro .hadith .ar{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic","Segoe UI",serif;font-size:clamp(30px,5.6vw,58px);line-height:1.7;color:#f3dfbf;direction:rtl;opacity:0;animation:up 1.2s ease .5s forwards}
 #intro .hadith .pre{font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.6);opacity:0;animation:fadeIn 1s ease .2s forwards}
 html[dir=rtl] #intro .hadith .pre{letter-spacing:0;font-size:15px}
 #intro .hadith .tr{max-width:620px;margin-top:14px;font-size:clamp(15px,2.2vw,19px);color:rgba(255,255,255,.88);opacity:0;animation:up 1s ease 1.5s forwards}
 #intro .hadith .src{margin-top:16px;font-size:13px;color:#c08a4e;letter-spacing:.06em;opacity:0;animation:fadeIn 1s ease 2.2s forwards}
 #intro .hadith .orn{width:120px;height:2px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#c08a4e,transparent);opacity:0;animation:fadeIn 1s ease 2s forwards}
-#intro .hadith .nx{margin-top:30px;border:0;background:none;color:rgba(255,255,255,.55);font:inherit;font-size:13px;cursor:pointer;opacity:0;animation:fadeIn .8s ease 2.6s forwards}
-#intro .hadith .nx:hover{color:#fff}
-#intro.s2 .hadith{opacity:0;transform:translateY(-14px);pointer-events:none}
-#intro:not(.s2) .in,#intro:not(.s2) .cr{opacity:0;visibility:hidden}
-#intro:not(.s2) .in,#intro:not(.s2) .in *,#intro:not(.s2) .cr{animation-play-state:paused!important}
-#intro.go .in,#intro.go .grid-bg,#intro.go .cr{opacity:0!important;transition:opacity .35s}
+#intro .hadith .dua{max-width:640px;margin-top:30px;padding:20px 26px;border:1px solid rgba(192,138,78,.45);border-radius:16px;background:rgba(255,255,255,.04);opacity:0;animation:up 1s ease 2.8s forwards}
+#intro .hadith .dua small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c08a4e;margin-bottom:6px}
+html[dir=rtl] #intro .hadith .dua small{letter-spacing:0;font-size:14px}
+#intro .hadith .dua .ar2{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic","Segoe UI",serif;font-size:clamp(21px,3.4vw,32px);line-height:1.8;color:#f3dfbf;direction:rtl;margin:0}
+#intro .hadith .dua .tr2{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:clamp(14px,2vw,17px)}
+#intro .hadith .enter{animation:up .8s ease 3.6s forwards,glow 2.6s ease-in-out 4.6s infinite}
+#intro:not(.s2) .hadith{opacity:0;visibility:hidden}
+#intro:not(.s2) .hadith,#intro:not(.s2) .hadith *{animation-play-state:paused!important}
+#intro.s2 .in,#intro.s2 .cr{opacity:0!important;transform:translateY(-14px);pointer-events:none;transition:opacity .7s,transform .9s}
+#intro .hadith .ar{font-size:clamp(26px,5vw,50px)}
+@media(max-height:760px){#intro .hadith .dua{margin-top:18px;padding:14px 18px}#intro .hadith .orn{margin-top:14px}}
+#intro.go .in,#intro.go .grid-bg,#intro.go .cr,#intro.go .hadith{opacity:0!important;transition:opacity .35s}
 #intro.go .in{transform:scale(1.04)}
 #intro.go .pan.l{transform:translateX(-101%)}#intro.go .pan.r{transform:translateX(101%)}
 #intro[hidden]{display:none}
@@ -237,7 +243,12 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
     <p class="tr" data-t>“Allah has not sent down any disease without also sending down its cure.”</p>
     <span class="orn"></span>
     <div class="src" data-t>Sahih al-Bukhari, 5678</div>
-    <button type="button" class="nx" data-t>Continue</button>
+    <div class="dua">
+      <small data-t>Our prayer</small>
+      <p class="ar2">«اللَّهُمَّ اشْفِ جَمِيعَ مَرْضَى السَّرَطَانِ، شِفَاءً لَا يُغَادِرُ سَقَمًا»</p>
+      <p class="tr2" data-t>O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.</p>
+    </div>
+    <button type="button" class="enter go-site" data-t>Enter the site</button>
   </div>
   <div class="in">
     <svg viewBox="0 0 600 190" aria-hidden="true">
@@ -254,7 +265,7 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
     <h1 id="intro-title" data-t>Cancer Hospital</h1>
     <span class="rule"></span>
     <p class="msg" data-t>Thank you for visiting. Take a tour of the hospital's exterior and interior design.</p>
-    <button type="button" class="enter" data-t>Enter the site</button>
+    <button type="button" class="enter to-s2" data-t>Continue</button>
   </div>
   <div class="cr">
     <div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div>
@@ -352,7 +363,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
   "Prepared by":"ئامادەکراوە لەلایەن","Supervised by":"سەرپەرشتیکراوە لەلایەن","Skip":"تێپەڕاندن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
-  "renders":"وێنە","Welcome":"بەخێربێن","Welcome to":"بەخێربێن بۆ","The Prophet ﷺ said:":"پێغەمبەر ﷺ فەرموویەتی:","“Allah has not sent down any disease without also sending down its cure.”":"«خوای گەورە هیچ نەخۆشییەکی نەناردووەتە خوارەوە، مەگەر چارەسەریشی بۆ ناردبێتە خوارەوە.»","Sahih al-Bukhari, 5678":"صەحیحی بوخاری، ٥٦٧٨","Continue":"بەردەوام بە","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
+  "renders":"وێنە","Welcome":"بەخێربێن","Welcome to":"بەخێربێن بۆ","The Prophet ﷺ said:":"پێغەمبەر ﷺ فەرموویەتی:","“Allah has not sent down any disease without also sending down its cure.”":"«خوای گەورە هیچ نەخۆشییەکی نەناردووەتە خوارەوە، مەگەر چارەسەریشی بۆ ناردبێتە خوارەوە.»","Sahih al-Bukhari, 5678":"صەحیحی بوخاری، ٥٦٧٨","Continue":"بەردەوام بە","Our prayer":"دوعامان","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"خوایە گیان، شیفای هەموو نەخۆشانی شێرپەنجە بدە، شیفایەک کە هیچ نەخۆشییەک بەجێ نەهێڵێت.","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"مستشفى لعلاج الأورام والرعاية النهارية، أربيل. التصميم الخارجي والداخلي.",
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
@@ -360,7 +371,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
   "Prepared by":"إعداد","Supervised by":"بإشراف","Skip":"تخطي","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
-  "renders":"صورة","Welcome":"أهلاً وسهلاً","Welcome to":"أهلاً بكم في","The Prophet ﷺ said:":"قال رسول الله ﷺ:","“Allah has not sent down any disease without also sending down its cure.”":"","Sahih al-Bukhari, 5678":"رواه البخاري (٥٦٧٨)","Continue":"متابعة","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
+  "renders":"صورة","Welcome":"أهلاً وسهلاً","Welcome to":"أهلاً بكم في","The Prophet ﷺ said:":"قال رسول الله ﷺ:","“Allah has not sent down any disease without also sending down its cure.”":"","Sahih al-Bukhari, 5678":"رواه البخاري (٥٦٧٨)","Continue":"متابعة","Our prayer":"دعاؤنا","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
 };
 const LANGS=["en","ku","ar"],LNAME={en:"EN",ku:"کوردی",ar:"عربي"};
 let lang=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(lang))lang="en";
@@ -477,12 +488,11 @@ document.addEventListener("click",e=>{const el=e.target.closest("a,button,.lb");
   const parts=lang==="en"?[...txt]:txt.split(/(\s+)/);
   t.innerHTML=parts.map((c,i)=>/^\s+$/.test(c)?c:`<span class="ch" style="animation-delay:${(1.9+i*(lang==="en"?.05:.18)).toFixed(2)}s">${c}</span>`).join("");
   let done=false;const end=()=>{if(done)return;done=true;it.classList.add("go");document.body.classList.remove("locked");setTimeout(()=>it.hidden=true,1100)};
-  if(lang==="ar")it.querySelector(".hadith .tr").remove();   // the hadith is already in Arabic
-  let s2=false;const toS2=()=>{if(s2)return;s2=true;clearTimeout(s2t);it.classList.add("s2")};
-  const s2t=setTimeout(toS2,6500);
-  it.querySelector(".hadith").addEventListener("click",toS2);
-  it.querySelector(".enter").addEventListener("click",end);
-  addEventListener("keydown",e=>{if(it.hidden)return;if(!s2&&(e.key==="Enter"||e.key===" "||e.key==="Escape"))return toS2();if(e.key==="Enter"||e.key==="Escape")end()});})();
+  if(lang==="ar")it.querySelectorAll(".hadith .tr,.hadith .tr2").forEach(e=>e.remove());   // already in Arabic
+  let s2=false;const toS2=()=>{if(s2)return;s2=true;it.classList.add("s2")};
+  it.querySelector(".to-s2").addEventListener("click",toS2);
+  it.querySelector(".go-site").addEventListener("click",end);
+  addEventListener("keydown",e=>{if(it.hidden)return;if(e.key==="Enter"||e.key==="Escape"){s2?end():toS2()}});})();
 
 </script>
 </body>
