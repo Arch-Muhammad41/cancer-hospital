@@ -225,6 +225,10 @@ html[dir=rtl] #intro .hadith .dua small{letter-spacing:0;font-size:14px}
 #intro.s2 .in,#intro.s2 .cr{opacity:0!important;transform:translateY(-14px);pointer-events:none;transition:opacity .7s,transform .9s}
 #intro .hadith .ar{font-size:clamp(26px,5vw,50px)}
 @media(max-height:760px){#intro .hadith .dua{margin-top:18px;padding:14px 18px}#intro .hadith .orn{margin-top:14px}}
+#intro-snd{position:absolute;top:18px;inset-inline-end:18px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:17px;cursor:pointer;transition:background .2s}
+#intro-snd:hover{background:rgba(255,255,255,.16)}
+#intro-snd.hint::after{content:attr(data-hint);position:absolute;top:50%;inset-inline-end:54px;transform:translateY(-50%);white-space:nowrap;font-size:12px;color:rgba(255,255,255,.75);animation:fadeIn .6s ease .8s both}
+#intro.go #intro-snd{opacity:0;transition:opacity .3s}
 #intro.go .in,#intro.go .grid-bg,#intro.go .cr,#intro.go .hadith{opacity:0!important;transition:opacity .35s}
 #intro.go .in{transform:scale(1.04)}
 #intro.go .pan.l{transform:translateX(-101%)}#intro.go .pan.r{transform:translateX(101%)}
@@ -237,6 +241,7 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
 <body class="locked">
 <div id="intro" role="dialog" aria-label="Intro">
   <div class="pan l"></div><div class="pan r"></div><div class="grid-bg"></div>
+  <button type="button" id="intro-snd" aria-label="Sound on/off" title="Sound on/off">🔊</button>
   <div class="hadith">
     <div class="pre" data-t>The Prophet ﷺ said:</div>
     <p class="ar">«مَا أَنْزَلَ اللَّهُ دَاءً إِلَّا أَنْزَلَ لَهُ شِفَاءً»</p>
@@ -363,7 +368,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
   "Prepared by":"ئامادەکراوە لەلایەن","Supervised by":"سەرپەرشتیکراوە لەلایەن","Skip":"تێپەڕاندن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
-  "renders":"وێنە","Welcome":"بەخێربێن","Welcome to":"بەخێربێن بۆ","The Prophet ﷺ said:":"پێغەمبەر ﷺ فەرموویەتی:","“Allah has not sent down any disease without also sending down its cure.”":"«خوای گەورە هیچ نەخۆشییەکی نەناردووەتە خوارەوە، مەگەر چارەسەریشی بۆ ناردبێتە خوارەوە.»","Sahih al-Bukhari, 5678":"صەحیحی بوخاری، ٥٦٧٨","Continue":"بەردەوام بە","Our prayer":"دوعامان","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"خوایە گیان، شیفای هەموو نەخۆشانی شێرپەنجە بدە، شیفایەک کە هیچ نەخۆشییەک بەجێ نەهێڵێت.","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
+  "renders":"وێنە","Welcome":"بەخێربێن","Welcome to":"بەخێربێن بۆ","The Prophet ﷺ said:":"پێغەمبەر ﷺ فەرموویەتی:","“Allah has not sent down any disease without also sending down its cure.”":"«خوای گەورە هیچ نەخۆشییەکی نەناردووەتە خوارەوە، مەگەر چارەسەریشی بۆ ناردبێتە خوارەوە.»","Sahih al-Bukhari, 5678":"صەحیحی بوخاری، ٥٦٧٨","Continue":"بەردەوام بە","Tap for sound":"بۆ دەنگ دابگرە","Our prayer":"دوعامان","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"خوایە گیان، شیفای هەموو نەخۆشانی شێرپەنجە بدە، شیفایەک کە هیچ نەخۆشییەک بەجێ نەهێڵێت.","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"مستشفى لعلاج الأورام والرعاية النهارية، أربيل. التصميم الخارجي والداخلي.",
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
@@ -371,7 +376,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
   "Prepared by":"إعداد","Supervised by":"بإشراف","Skip":"تخطي","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
-  "renders":"صورة","Welcome":"أهلاً وسهلاً","Welcome to":"أهلاً بكم في","The Prophet ﷺ said:":"قال رسول الله ﷺ:","“Allah has not sent down any disease without also sending down its cure.”":"","Sahih al-Bukhari, 5678":"رواه البخاري (٥٦٧٨)","Continue":"متابعة","Our prayer":"دعاؤنا","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
+  "renders":"صورة","Welcome":"أهلاً وسهلاً","Welcome to":"أهلاً بكم في","The Prophet ﷺ said:":"قال رسول الله ﷺ:","“Allah has not sent down any disease without also sending down its cure.”":"","Sahih al-Bukhari, 5678":"رواه البخاري (٥٦٧٨)","Continue":"متابعة","Tap for sound":"اضغط للصوت","Our prayer":"دعاؤنا","O Allah, heal everyone suffering from cancer, with a healing that leaves no illness behind.":"","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
 };
 const LANGS=["en","ku","ar"],LNAME={en:"EN",ku:"کوردی",ar:"عربي"};
 let lang=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(lang))lang="en";
@@ -473,11 +478,36 @@ const Sound=(()=>{let ctx=null,master=null,muted=localStorage.getItem("chMuted")
     o1.connect(g);o2.connect(g2).connect(g);g.connect(master);o1.start(t);o2.start(t);o1.stop(t+len+.02);o2.stop(t+.07)}
   function click(kind){if(muted||!ensure())return;const t=ctx.currentTime+.005;
     if(kind==="open"){note(t,587,.13,.22);note(t+.07,880,.11,.3)}else note(t,784,.1,.16)}
-  function setMuted(m){muted=m;localStorage.setItem("chMuted",m?"1":"0");document.getElementById("mute").textContent=m?"🔇":"🔊"}
-  return{click,setMuted,get muted(){return muted}}})();
+  // ---- motion sound for the intro (all generated: noise whoosh, deep boom, warm shimmer chord, hall reverb)
+  let verb=null;
+  function hall(){if(verb)return verb;const len=ctx.sampleRate*3.2,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+    const cv=ctx.createConvolver();cv.buffer=ir;verb=ctx.createGain();verb.gain.value=.55;verb.connect(cv).connect(master);return verb}
+  function noise(sec){const b=ctx.createBuffer(1,ctx.sampleRate*sec,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ctx.createBufferSource();n.buffer=b;return n}
+  function whoosh(t,dur=1.6,vol=.22,from=250,to=3200){const n=noise(dur+.2),bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.4;
+    bp.frequency.setValueAtTime(from,t);bp.frequency.exponentialRampToValueAtTime(to,t+dur*.8);
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    n.connect(bp).connect(g);g.connect(master);g.connect(hall());n.start(t);n.stop(t+dur+.1)}
+  function boom(t,vol=.5){const o=ctx.createOscillator();o.type="sine";o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(38,t+1.2);
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+    o.connect(g);g.connect(master);g.connect(hall());o.start(t);o.stop(t+2.3)}
+  function shimmer(t,notes,dur=4,vol=.05){notes.forEach((f,i)=>{const o=ctx.createOscillator();o.type=i%2?"triangle":"sine";o.frequency.value=f;o.detune.value=(i-1.5)*4;
+    const g=ctx.createGain(),a=t+i*.12;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(vol,a+.9);g.gain.setValueAtTime(vol,a+dur*.55);g.gain.exponentialRampToValueAtTime(.0001,a+dur);
+    o.connect(g);g.connect(hall());g.connect(master);o.start(a);o.stop(a+dur+.1)})}
+  let introPlayed=false;
+  function intro(){if(introPlayed||muted||!ensure())return false;if(ctx.state!=="running")return false;introPlayed=true;const t=ctx.currentTime+.05;
+    whoosh(t,1.9,.2,180,2600);          // lines being drawn
+    boom(t+1.85,.45);                    // title arrives
+    shimmer(t+1.85,[146.8,220,293.7,370,440,554.4],5,.035);   // warm D chord
+    [880,1108.7,1318.5].forEach((f,i)=>note(t+2.7+i*.16,f,.05,1.2));  // soft bell sparkle
+    return true}
+  function sweep(){if(muted||!ensure())return;const t=ctx.currentTime+.02;whoosh(t,1.1,.16,400,4200);shimmer(t+.2,[293.7,370,440,587.3],2.6,.03)}
+  function open(){if(muted||!ensure())return;const t=ctx.currentTime+.02;whoosh(t,1.3,.22,900,180);boom(t+.05,.3)}
+  function setMuted(m){muted=m;localStorage.setItem("chMuted",m?"1":"0");if(master)master.gain.setTargetAtTime(m?0:.9,ctx.currentTime,.05);document.querySelectorAll("#mute,#intro-snd").forEach(b=>b.textContent=m?"🔇":"🔊")}
+  return{click,intro,sweep,open,setMuted,ensure,get muted(){return muted},get ready(){return !!ctx&&ctx.state==="running"}}})();
 const muteBtn=document.getElementById("mute");muteBtn.textContent=Sound.muted?"🔇":"🔊";
 muteBtn.addEventListener("click",e=>{e.stopPropagation();Sound.setMuted(!Sound.muted);if(!Sound.muted)Sound.click()});
-document.addEventListener("click",e=>{const el=e.target.closest("a,button,.lb");if(!el||el.id==="mute")return;
+document.addEventListener("click",e=>{const el=e.target.closest("a,button,.lb");if(!el||el.id==="mute"||el.id==="intro-snd")return;
   Sound.click(el.classList.contains("card")||el.classList.contains("enter")||el.closest(".grid")?"open":"tap")},true);
 
 // opening screen: line drawing of the hospital, welcome title, credits; "Enter the site" opens the panels onto Home (no render before that)
@@ -487,9 +517,17 @@ document.addEventListener("click",e=>{const el=e.target.closest("a,button,.lb");
   // letters for English, words for Kurdish/Arabic (keeps the joined letters joined)
   const parts=lang==="en"?[...txt]:txt.split(/(\s+)/);
   t.innerHTML=parts.map((c,i)=>/^\s+$/.test(c)?c:`<span class="ch" style="animation-delay:${(1.9+i*(lang==="en"?.05:.18)).toFixed(2)}s">${c}</span>`).join("");
-  let done=false;const end=()=>{if(done)return;done=true;it.classList.add("go");document.body.classList.remove("locked");setTimeout(()=>it.hidden=true,1100)};
+  let done=false;const end=()=>{if(done)return;done=true;it.classList.add("go");Sound.open();document.body.classList.remove("locked");setTimeout(()=>it.hidden=true,1100)};
   if(lang==="ar")it.querySelectorAll(".hadith .tr,.hadith .tr2").forEach(e=>e.remove());   // already in Arabic
-  let s2=false;const toS2=()=>{if(s2)return;s2=true;it.classList.add("s2")};
+  // motion sound: plays at once if the browser allows it, otherwise on the first tap/key in the intro
+  const snd=document.getElementById("intro-snd");snd.textContent=Sound.muted?"🔇":"🔊";
+  const tryIntro=()=>{if(Sound.muted)return;Sound.ensure();setTimeout(()=>{if(Sound.intro())snd.classList.remove("hint")},60)};
+  tryIntro();
+  setTimeout(()=>{if(!Sound.ready&&!Sound.muted){snd.dataset.hint=tr("Tap for sound");snd.classList.add("hint")}},400);
+  snd.addEventListener("click",e=>{e.stopPropagation();if(Sound.muted||!Sound.ready&&snd.classList.contains("hint")){Sound.setMuted(false);snd.classList.remove("hint");tryIntro()}else{Sound.setMuted(true)}});
+  it.addEventListener("pointerdown",e=>{if(e.target!==snd)tryIntro()});
+  addEventListener("keydown",()=>{if(!it.hidden)tryIntro()},{once:true});
+  let s2=false;const toS2=()=>{if(s2)return;s2=true;it.classList.add("s2");Sound.sweep()};
   it.querySelector(".to-s2").addEventListener("click",toS2);
   it.querySelector(".go-site").addEventListener("click",end);
   addEventListener("keydown",e=>{if(it.hidden)return;if(e.key==="Enter"||e.key==="Escape"){s2?end():toS2()}});})();
