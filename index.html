@@ -383,11 +383,13 @@ addEventListener("hashchange",route);route();
 const Sound=(()=>{let ctx=null,master=null,muted=localStorage.getItem("chMuted")==="1";
   const ensure=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination)}
     if(ctx.state==="suspended")ctx.resume().catch(()=>{});return ctx};
-  function click(kind){if(muted||!ensure())return;const t=ctx.currentTime+.005,open=kind==="open";
-    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;lp.Q.value=.4;
-    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(open?.17:.12,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
-    const o=ctx.createOscillator();o.type="sine";o.frequency.setValueAtTime(open?620:760,t);o.frequency.exponentialRampToValueAtTime(open?330:420,t+.07);
-    o.connect(g);g.connect(lp).connect(master);o.start(t);o.stop(t+.13)}
+  // soft wooden "marimba" note: sine + quiet 4th harmonic, fast decay; opening plays two rising notes
+  function note(t,f,vol,len){const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    const o1=ctx.createOscillator();o1.type="sine";o1.frequency.value=f;
+    const o2=ctx.createOscillator();o2.type="sine";o2.frequency.value=f*4;const g2=ctx.createGain();g2.gain.setValueAtTime(.35,t);g2.gain.exponentialRampToValueAtTime(.001,t+.05);
+    o1.connect(g);o2.connect(g2).connect(g);g.connect(master);o1.start(t);o2.start(t);o1.stop(t+len+.02);o2.stop(t+.07)}
+  function click(kind){if(muted||!ensure())return;const t=ctx.currentTime+.005;
+    if(kind==="open"){note(t,587,.13,.22);note(t+.07,880,.11,.3)}else note(t,784,.1,.16)}
   function setMuted(m){muted=m;localStorage.setItem("chMuted",m?"1":"0");document.getElementById("mute").textContent=m?"🔇":"🔊"}
   return{click,setMuted,get muted(){return muted}}})();
 const muteBtn=document.getElementById("mute");muteBtn.textContent=Sound.muted?"🔇":"🔊";
