@@ -150,6 +150,16 @@ body.home footer{display:none}
 .grid a:hover img{transform:scale(1.04)}
 .grid a.wide{grid-column:span 2}
 @media(max-width:680px){.grid a.wide{grid-column:auto}}
+/* animation */
+.film{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.18);margin-top:18px}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0 50px}
+.chap button{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.chap button i{font-style:normal;flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef4f2;color:var(--teal);font-size:12px;font-weight:700}
+.chap button small{display:block;color:var(--mute);font-size:12px}
+.chap button:hover{border-color:var(--wood)}
+.chap button.on{border-color:var(--teal);background:#eef4f2}.chap button.on i{background:var(--teal);color:#fff}
+.f-img.play{position:relative}.f-img.play::after{content:"▶";position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--teal);display:grid;place-items:center;font-size:24px;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 /* sheets */
 .grid.sheets a{background:#fff;border:1px solid var(--line);aspect-ratio:4/3;position:relative}
 .grid.sheets img{object-fit:contain;padding:10px}
@@ -294,6 +304,7 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
     <a href="#exterior" data-r="exterior" data-t>Exterior</a>
     <a href="#interior" data-r="interior" data-t>Interior</a>
     <a href="#sheets" data-r="sheets" data-t>Final Sheets</a>
+    <a href="#animation" data-r="animation" data-t>Animation</a>
   </nav>
 </div></header>
 
@@ -318,6 +329,8 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
       <div class="f-txt"><div class="num">02</div><h3 data-t>Interior</h3><p data-t>Lobby, clinics, treatment and support spaces.</p><span class="meta" id="c-int"></span><a class="btn" href="#interior" data-t>View</a></div></div>
     <div class="feature"><a class="f-img" href="#sheets" style="background:#fff"><img src="img/sheets/03.jpg" alt="" loading="lazy" style="object-fit:contain;padding:12px"></a>
       <div class="f-txt"><div class="num">03</div><h3 data-t>Final Sheets</h3><p data-t>Site plan, floor plans, sections, elevations and exploded view of the final design.</p><span class="meta" id="c-sh"></span><a class="btn" href="#sheets" data-t>View</a></div></div>
+    <div class="feature"><a class="f-img play" href="#animation"><img src="video/walkthrough.jpg" alt="" loading="lazy"></a>
+      <div class="f-txt"><div class="num">04</div><h3 data-t>Animation</h3><p data-t>A walkthrough of the ground floor, from the main hall to the radiotherapy bunker.</p><span class="meta" data-t>1:15 min · 9 spaces</span><a class="btn" href="#animation" data-t>Watch</a></div></div>
   </div>
   <div class="band"><div class="wrap"><div class="team"><div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div><div class="sup"><div><small data-t>Supervised by</small><img src="img/supervisor-logo-white.png" alt="Supervising company logo"></div></div></div><a class="btn" href="#interior" data-t>Take the tour</a></div></div>
 </section>
@@ -330,6 +343,12 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
 <section class="page" id="p-interior"><div class="wrap">
   <div class="phead"><a class="back" href="#" data-t>← Home</a><h2 data-t>Interior</h2><p data-t>Lobby, clinics, treatment and support spaces.</p></div>
   <div class="tabs" id="t-interior"></div><div class="grid" id="g-interior"></div>
+</div></section>
+
+<section class="page" id="p-animation"><div class="wrap">
+  <div class="phead"><a class="back" href="#" data-t>← Home</a><h2 data-t>Animation</h2><p data-t>A walkthrough of the ground floor, from the main hall to the radiotherapy bunker.</p></div>
+  <div class="film"><video id="film" controls playsinline preload="metadata" poster="video/walkthrough.jpg"><source src="video/walkthrough.mp4" type="video/mp4"></video></div>
+  <div class="chap" id="chap"></div>
 </div></section>
 
 <section class="page" id="p-sheets"><div class="wrap">
@@ -352,6 +371,7 @@ html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eye
         <li><a href="#exterior" data-t>Exterior</a></li>
         <li><a href="#interior" data-t>Interior</a></li>
         <li><a href="#sheets" data-t>Final Sheets</a></li>
+        <li><a href="#animation" data-t>Animation</a></li>
       </ul>
     </li>
   </ul>
@@ -364,7 +384,7 @@ const I18N={
  ku:{"Cancer Hospital":"نەخۆشخانەی شێرپەنجە","Arch. Muhammad Mudhafer":"ئەندازیار محمد موزەفەر","Home":"سەرەکی","Exterior":"دەرەوە","Interior":"ناوەوە",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"نەخۆشخانەی چارەسەری شێرپەنجە، هەولێر. دیزاینی دەرەوە و ناوەوە.",
   "Explore the Project":"سەیری پڕۆژەکە بکە","Choose a section to see the design renders.":"بەشێک هەڵبژێرە بۆ بینینی وێنەکانی دیزاین.",
-  "← Home":"→ سەرەکی","Aerial views and entrances of the hospital.":"دیمەنی ئاسمانی و دەروازەکانی نەخۆشخانە.","Erbil · Oncology Centre":"هەولێر · سەنتەری شێرپەنجە","Departments":"بەشەکان","Every space was designed around calm, light and natural materials.":"هەموو شوێنێک بە ئارامی، ڕووناکی و کەرەستەی سروشتی دیزاین کراوە.","Design renders":"وێنەکانی دیزاین","Final Sheets":"شیتی فاینەڵ","Site plan, floor plans, sections, elevations and exploded view of the final design.":"سایت پلان، پلانی نهۆمەکان، سێکشن، ئیلیڤەیشن و ئێکسپلۆدێد ڤیوی دیزاینی کۆتایی.","Sections":"سێکشنەکان","Site Plan":"سایت پلان","Floor Plans":"پلانی نهۆمەکان","Exploded View":"ئێکسپلۆدێد ڤیو","sheets":"شیت","View":"بینین","Take the tour":"دەست بە گەشتەکە بکە",
+  "← Home":"→ سەرەکی","Aerial views and entrances of the hospital.":"دیمەنی ئاسمانی و دەروازەکانی نەخۆشخانە.","Erbil · Oncology Centre":"هەولێر · سەنتەری شێرپەنجە","Departments":"بەشەکان","Every space was designed around calm, light and natural materials.":"هەموو شوێنێک بە ئارامی، ڕووناکی و کەرەستەی سروشتی دیزاین کراوە.","Design renders":"وێنەکانی دیزاین","Animation":"ئەنیمەیشن","A walkthrough of the ground floor, from the main hall to the radiotherapy bunker.":"گەشتێک بە نهۆمی زەویدا، لە هۆڵی سەرەکییەوە تا ژووری تیشکی چارەسەر.","1:15 min · 9 spaces":"١:١٥ خولەک · ٩ شوێن","Watch":"سەیرکردن","Main Hall & Reception":"هۆڵی سەرەکی و پێشوازی","Cafeteria":"کافتریا","Chemotherapy Day Care":"کیمیاوی ڕۆژانە","Emergency Treatment":"چارەسەری فریاکەوتن","Outpatient Consultant Room":"ژووری پزیشکی دەرەکی","Physiotherapy Gym":"هۆڵی چارەسەری سروشتی","Outpatient Waiting & Reception":"چاوەڕوانی و پێشوازی دەرەکی","Haematology Laboratory":"تاقیگەی خوێن","Radiotherapy · LINAC":"تیشکی چارەسەر · LINAC","Final Sheets":"شیتی فاینەڵ","Site plan, floor plans, sections, elevations and exploded view of the final design.":"سایت پلان، پلانی نهۆمەکان، سێکشن، ئیلیڤەیشن و ئێکسپلۆدێد ڤیوی دیزاینی کۆتایی.","Sections":"سێکشنەکان","Site Plan":"سایت پلان","Floor Plans":"پلانی نهۆمەکان","Exploded View":"ئێکسپلۆدێد ڤیو","sheets":"شیت","View":"بینین","Take the tour":"دەست بە گەشتەکە بکە",
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
   "Prepared by":"ئامادەکراوە لەلایەن","Supervised by":"سەرپەرشتیکراوە لەلایەن","Skip":"تێپەڕاندن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
@@ -372,7 +392,7 @@ const I18N={
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"مستشفى لعلاج الأورام والرعاية النهارية، أربيل. التصميم الخارجي والداخلي.",
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
-  "← Home":"→ الرئيسية","Aerial views and entrances of the hospital.":"مناظر جوية ومداخل المستشفى.","Erbil · Oncology Centre":"أربيل · مركز الأورام","Departments":"الأقسام","Every space was designed around calm, light and natural materials.":"صُمّم كل فضاء على أساس الهدوء والضوء والمواد الطبيعية.","Design renders":"صور التصميم","Final Sheets":"اللوحات النهائية","Site plan, floor plans, sections, elevations and exploded view of the final design.":"المخطط العام ومخططات الطوابق والمقاطع والواجهات والمنظور التفكيكي للتصميم النهائي.","Sections":"المقاطع","Site Plan":"المخطط العام","Floor Plans":"مخططات الطوابق","Exploded View":"المنظور التفكيكي","sheets":"لوحة","View":"عرض","Take the tour":"ابدأ الجولة",
+  "← Home":"→ الرئيسية","Aerial views and entrances of the hospital.":"مناظر جوية ومداخل المستشفى.","Erbil · Oncology Centre":"أربيل · مركز الأورام","Departments":"الأقسام","Every space was designed around calm, light and natural materials.":"صُمّم كل فضاء على أساس الهدوء والضوء والمواد الطبيعية.","Design renders":"صور التصميم","Animation":"الأنيميشن","A walkthrough of the ground floor, from the main hall to the radiotherapy bunker.":"جولة في الطابق الأرضي من القاعة الرئيسية حتى غرفة العلاج الإشعاعي.","1:15 min · 9 spaces":"١:١٥ دقيقة · ٩ فضاءات","Watch":"مشاهدة","Main Hall & Reception":"القاعة الرئيسية والاستقبال","Cafeteria":"الكافتيريا","Chemotherapy Day Care":"العلاج الكيميائي النهاري","Emergency Treatment":"علاج الطوارئ","Outpatient Consultant Room":"غرفة الطبيب الاستشاري","Physiotherapy Gym":"صالة العلاج الطبيعي","Outpatient Waiting & Reception":"انتظار واستقبال العيادات","Haematology Laboratory":"مختبر أمراض الدم","Radiotherapy · LINAC":"العلاج الإشعاعي · LINAC","Final Sheets":"اللوحات النهائية","Site plan, floor plans, sections, elevations and exploded view of the final design.":"المخطط العام ومخططات الطوابق والمقاطع والواجهات والمنظور التفكيكي للتصميم النهائي.","Sections":"المقاطع","Site Plan":"المخطط العام","Floor Plans":"مخططات الطوابق","Exploded View":"المنظور التفكيكي","sheets":"لوحة","View":"عرض","Take the tour":"ابدأ الجولة",
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
   "Prepared by":"إعداد","Supervised by":"بإشراف","Skip":"تخطي","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
@@ -420,7 +440,7 @@ const LB=(()=>{const el=document.getElementById("lb"),img=el.querySelector("img"
   return{open(list,k,paper){el.classList.toggle("paper",!!paper);L=list;i=k;lbShow();el.classList.add("on");document.body.style.overflow="hidden"}}})();
 
 function route(){
-  const r=location.hash.slice(1);const id=["exterior","interior","sheets"].includes(r)?r:"home";
+  const r=location.hash.slice(1);const id=["exterior","interior","sheets","animation"].includes(r)?r:"home";
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",(a.dataset.r||"home")===id));
   document.body.classList.toggle("home",id==="home");
@@ -444,7 +464,7 @@ document.title=tr("Cancer Hospital")+" · "+tr("Arch. Muhammad Mudhafer");
 // corner menu (drawer)
 (()=>{const mBtn=document.getElementById("menu-btn"),drawer=document.getElementById("drawer"),shade=document.getElementById("drawer-shade"),
   dLinks=[...drawer.querySelectorAll(".d-links a")],dSub=drawer.querySelector(".d-sub"),dToggle=dSub.querySelector(".d-toggle");
-  const mark=()=>{const h=location.hash.slice(1);dLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href").slice(1)===(["exterior","interior","sheets"].includes(h)?h:"")))};
+  const mark=()=>{const h=location.hash.slice(1);dLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href").slice(1)===(["exterior","interior","sheets","animation"].includes(h)?h:"")))};
   const openSub=o=>{dSub.classList.toggle("open",o);dToggle.setAttribute("aria-expanded",String(o))};
   function setMenu(o){drawer.classList.toggle("open",o);drawer.setAttribute("aria-hidden",String(!o));mBtn.setAttribute("aria-expanded",String(o));document.body.classList.toggle("menu-open",o);
     if(o){mark();openSub(!!dSub.querySelector(".d-subs a.on"));shade.hidden=false;requestAnimationFrame(()=>shade.classList.add("show"))}
@@ -461,6 +481,15 @@ document.getElementById("c-sh").textContent=SHEETS+" "+tr("sheets");
 gallery("exterior",EXTERIOR,EXTERIOR_TABS);
 gallery("interior",INTERIOR,INTERIOR_TABS);
 gallery("sheets",SHEETS,SHEETS_TABS);
+// animation chapters (seconds into video/walkthrough.mp4)
+const FILM_CHAPTERS=[[3,"Main Hall & Reception"],[13,"Cafeteria"],[20,"Chemotherapy Day Care"],[28,"Emergency Treatment"],[35,"Outpatient Consultant Room"],[41,"Physiotherapy Gym"],[48,"Outpatient Waiting & Reception"],[56,"Haematology Laboratory"],[62,"Radiotherapy · LINAC"]];
+(()=>{const v=document.getElementById("film"),box=document.getElementById("chap");
+  const mmss=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+  box.innerHTML=FILM_CHAPTERS.map((c,i)=>`<button type="button" data-t0="${c[0]}"><i>${i+1}</i><span>${tr(c[1])}<small>${mmss(c[0])}</small></span></button>`).join("");
+  const bs=[...box.children];
+  bs.forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t0;v.play().catch(()=>{})});
+  v.addEventListener("timeupdate",()=>{let k=-1;FILM_CHAPTERS.forEach((c,i)=>{if(v.currentTime>=c[0])k=i});bs.forEach((b,i)=>b.classList.toggle("on",i===k))});
+  addEventListener("hashchange",()=>{if(location.hash!=="#animation")v.pause()});})();
 // Home: department tiles open the matching Interior tab
 (()=>{const box=document.getElementById("depts");
   box.innerHTML=INTERIOR_TABS.slice(1).map((t,k)=>`<a class="dept" href="#interior" data-k="${k+1}"><img loading="lazy" src="img/interior/thumb/${pad(t[1][0])}.jpg" alt=""><b><small>${pad(k+1)}</small>${tr(t[0])}</b></a>`).join("");
