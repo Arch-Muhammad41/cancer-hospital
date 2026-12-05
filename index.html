@@ -238,8 +238,8 @@ let lang=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(lan
 const tr=s=>(I18N[lang]&&I18N[lang][s])||s;
 
 // Galleries. Numbers = img/<dir>/NN.jpg
-const EXTERIOR=9, INTERIOR=16;
-const EXTERIOR_TABS=[["All",null],["Aerial",[3,4,6,7]],["Entrances",[1,2,5]],["Elevations",[8,9]]];
+const EXTERIOR=6, INTERIOR=16;
+const EXTERIOR_TABS=[["All",null],["Aerial",[3,4,6]],["Entrances",[1,2,5]]];
 const INTERIOR_TABS=[["All",[8,10,12,13,11,14,1,7,9,16,3,5,2,4,6,15]],
  ["Lobby & Reception",[8,10,12,13]],["Clinics",[1,7]],["Emergency",[11,14]],["Chemotherapy",[9,16]],
  ["Radiotherapy",[3,5]],["Laboratory",[2,4]],["Physiotherapy",[6,15]]];
