@@ -167,28 +167,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);fo
 footer b{color:var(--ink)}
 .page{display:none}.page.on{display:block;animation:fade .4s}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* welcome */
-#welcome{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;overflow:hidden}
-#welcome .w-bg{position:absolute;inset:-20px;background:url(img/exterior/03.jpg) center 35%/cover;filter:blur(3px) brightness(.55);transform:scale(1.08);animation:wz 9s ease-out forwards}
-@keyframes wz{to{transform:scale(1)}}
-#welcome .w-in{position:relative;max-width:640px}
-#welcome .w-big{font-size:clamp(46px,11vw,92px);font-weight:700;letter-spacing:.03em;line-height:1.1;opacity:0;animation:up .9s ease-out .2s forwards}
-#welcome h2{margin:6px 0 6px;font-size:clamp(22px,4.4vw,34px);color:#f1d6b0;opacity:0;animation:up .9s ease-out .55s forwards}
-#welcome p{margin:0 auto;max-width:520px;opacity:0;font-size:clamp(14px,2.2vw,17px);animation:up .9s ease-out .85s forwards}
-#welcome .w-line{display:block;height:3px;width:0;margin:18px auto;background:var(--wood);border-radius:2px;animation:rule 1.6s ease-out .7s forwards}
-#welcome button{margin-top:8px;border:0;background:var(--teal2);color:#fff;font:inherit;font-size:17px;padding:13px 34px;border-radius:999px;cursor:pointer;opacity:0;animation:up .9s ease-out 1.15s forwards;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-#welcome button:hover{background:var(--teal)}
-#welcome.out{animation:wOut .7s ease forwards}
-#welcome[hidden]{display:none}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes rule{to{width:120px}}
-@keyframes wOut{to{opacity:0;transform:scale(1.03)}}
 body.locked{overflow:hidden}
 #mute{position:fixed;right:14px;bottom:14px;z-index:45;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--wood);background:rgba(255,255,255,.95);font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 #mute:hover{transform:scale(1.08)}
 body.locked #mute{display:none}
 /* ===== Intro ===== */
-#intro{position:fixed;inset:0;z-index:80;color:#fff;overflow:hidden;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:80;color:#fff;overflow:hidden}
 #intro .pan{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(120% 90% at 50% 40%,#13504c 0%,#0b2f2d 60%,#071f1e 100%);transition:transform 1s cubic-bezier(.7,0,.2,1)}
 #intro .pan.l{left:0;background-position:left;background-size:200% 100%}#intro .pan.r{right:0;background-size:200% 100%;background-position:right}
 #intro .grid-bg{position:absolute;inset:0;opacity:0;animation:fadeIn 2s ease .1s forwards;
@@ -201,25 +186,30 @@ body.locked #mute{display:none}
 #intro svg .gr{stroke:#fff;stroke-width:2}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadeIn{to{opacity:1}}
-#intro .eb{margin-top:26px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#e9cfa6;opacity:0;animation:up .8s ease 1.7s forwards}
+#intro .eb{margin-top:22px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#e9cfa6;opacity:0;animation:up .8s ease 1.7s forwards}
 #intro h1{margin:10px 0 0;font-size:clamp(34px,7vw,74px);letter-spacing:.06em;line-height:1.1;font-weight:700}
 #intro h1 .ch{display:inline-block;opacity:0;transform:translateY(24px);filter:blur(6px);animation:chIn .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
 #intro .rule{display:block;height:2px;width:0;margin:20px auto 0;background:linear-gradient(90deg,transparent,#c08a4e,transparent);animation:rule2 1.4s ease 2.7s forwards}
 @keyframes rule2{to{width:220px}}
-#intro .cr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 34px;margin-top:22px;opacity:0;animation:up .9s ease 3.1s forwards}
-#intro .cr small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-#intro .cr b{font-size:16px;font-weight:600}
-#intro .cr img{height:34px;width:auto;display:block;margin:4px auto 0}
-#intro .skip{position:absolute;bottom:22px;inset-inline-end:22px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:inherit;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;opacity:0;animation:fadeIn .6s ease 1s forwards}
-#intro .skip:hover{background:rgba(255,255,255,.12)}
-#intro .bar2{position:absolute;left:0;bottom:0;height:3px;width:0;background:#c08a4e;animation:prog 5.4s linear forwards}
-@keyframes prog{to{width:100%}}
-#intro.go .in,#intro.go .grid-bg,#intro.go .skip,#intro.go .bar2{opacity:0!important;transition:opacity .35s}
+#intro .msg{max-width:440px;margin:18px auto 0;color:rgba(255,255,255,.78);font-size:clamp(14px,2vw,16px);opacity:0;animation:up .8s ease 3s forwards}
+#intro .enter{margin-top:26px;border:1.5px solid #c08a4e;background:rgba(192,138,78,.12);color:#fff;font:inherit;font-size:16px;font-weight:600;padding:13px 34px;border-radius:999px;cursor:pointer;opacity:0;animation:up .8s ease 3.3s forwards,glow 2.6s ease-in-out 4.2s infinite;transition:background .25s,transform .2s}
+#intro .enter:hover{background:#c08a4e;transform:translateY(-2px)}
+#intro .enter::after{content:"  →"}[dir=rtl] #intro .enter::after{content:"  ←"}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(192,138,78,.0)}50%{box-shadow:0 0 0 8px rgba(192,138,78,.18)}}
+#intro .cr{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;text-align:center;opacity:0;animation:up .9s ease 3.6s forwards;transition:opacity .35s}
+#intro .cr small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#intro .cr b{font-size:15px;font-weight:600}
+#intro .cr img{height:28px;width:auto;display:block;margin:4px auto 0}
+#intro .cr-sup{padding-inline-start:40px;border-inline-start:1px solid rgba(255,255,255,.2)}
+@media(max-height:640px){#intro svg{width:min(400px,70vw)}#intro .cr{bottom:12px}}
+@media(max-width:520px){#intro .cr-sup{padding:0;border:0}}
+#intro.go .in,#intro.go .grid-bg,#intro.go .cr{opacity:0!important;transition:opacity .35s}
 #intro.go .in{transform:scale(1.04)}
 #intro.go .pan.l{transform:translateX(-101%)}#intro.go .pan.r{transform:translateX(101%)}
 #intro[hidden]{display:none}
 html[dir=rtl] #intro h1{letter-spacing:0}
+html[dir=rtl] #intro .eb,html[dir=rtl] #intro .cr small,html[dir=rtl] .hero .eyebrow,html[dir=rtl] .sec-head .kick,html[dir=rtl] .band small{letter-spacing:0;font-size:15px}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
@@ -237,22 +227,17 @@ html[dir=rtl] #intro h1{letter-spacing:0}
       <path pathLength="1" style="animation-delay:1.2s" d="M352 180 L338 150 L350 122 M338 150 L322 124 L328 100 M322 124 L310 106"/>
       <path class="thin" pathLength="1" style="animation-delay:1s" d="M70 138 V180 M100 138 V180 M130 138 V180 M160 138 V180 M440 128 V180 M470 128 V180 M500 128 V180 M530 128 V180"/>
     </svg>
-    <div class="eb" data-t>Erbil · Oncology Centre</div>
+    <div class="eb" data-t>Welcome to</div>
     <h1 id="intro-title" data-t>Cancer Hospital</h1>
     <span class="rule"></span>
-    <div class="cr">
-      <div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div>
-      <div><small data-t>Supervised by</small><img src="img/supervisor-logo-white.png" alt="Supervising company logo"></div>
-    </div>
+    <p class="msg" data-t>Thank you for visiting. Take a tour of the hospital's exterior and interior design.</p>
+    <button type="button" class="enter" data-t>Enter the site</button>
   </div>
-  <button class="skip" type="button" data-t>Skip</button>
-  <span class="bar2"></span>
+  <div class="cr">
+    <div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div>
+    <div class="cr-sup"><small data-t>Supervised by</small><img src="img/supervisor-logo-white.png" alt="Supervising company logo"></div>
+  </div>
 </div>
-<div id="welcome" role="dialog" aria-label="Welcome"><div class="w-bg"></div><div class="w-in">
-  <div class="w-big" data-t>Welcome</div><h2 data-t>Cancer Hospital</h2><span class="w-line"></span>
-  <p data-t>Thank you for visiting. Take a tour of the hospital's exterior and interior design.</p>
-  <button type="button" class="enter" data-t>Enter the site</button>
-</div></div>
 <button id="mute" type="button" aria-label="Sound on/off" title="Sound on/off">🔊</button>
 <header class="top"><div class="wrap">
   <button id="menu-btn" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -345,7 +330,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
   "Prepared by":"ئامادەکراوە لەلایەن","Supervised by":"سەرپەرشتیکراوە لەلایەن","Skip":"تێپەڕاندن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
-  "renders":"وێنە","Welcome":"بەخێربێن","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
+  "renders":"وێنە","Welcome":"بەخێربێن","Welcome to":"بەخێربێن بۆ","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
   "Oncology and day-care hospital, Erbil. Exterior and interior design.":"مستشفى لعلاج الأورام والرعاية النهارية، أربيل. التصميم الخارجي والداخلي.",
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
@@ -353,7 +338,7 @@ const I18N={
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
   "Prepared by":"إعداد","Supervised by":"بإشراف","Skip":"تخطي","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
-  "renders":"صورة","Welcome":"أهلاً وسهلاً","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
+  "renders":"صورة","Welcome":"أهلاً وسهلاً","Welcome to":"أهلاً بكم في","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
 };
 const LANGS=["en","ku","ar"],LNAME={en:"EN",ku:"کوردی",ar:"عربي"};
 let lang=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(lang))lang="en";
@@ -462,22 +447,16 @@ muteBtn.addEventListener("click",e=>{e.stopPropagation();Sound.setMuted(!Sound.m
 document.addEventListener("click",e=>{const el=e.target.closest("a,button,.lb");if(!el||el.id==="mute")return;
   Sound.click(el.classList.contains("card")||el.classList.contains("enter")||el.closest(".grid")?"open":"tap")},true);
 
-// intro: line drawing of the hospital, title, credits, then the panels open onto the welcome screen
+// opening screen: line drawing of the hospital, welcome title, credits; "Enter the site" opens the panels onto Home (no render before that)
 (()=>{const it=document.getElementById("intro");
-  if(sessionStorage.getItem("chSkipWelcome")){it.hidden=true;return}
+  if(sessionStorage.getItem("chSkipWelcome")){sessionStorage.removeItem("chSkipWelcome");it.hidden=true;document.body.classList.remove("locked");return}
   const t=document.getElementById("intro-title"),txt=t.textContent;
-  // split into letters (Latin) or words (Kurdish/Arabic, so the joined letters stay joined)
+  // letters for English, words for Kurdish/Arabic (keeps the joined letters joined)
   const parts=lang==="en"?[...txt]:txt.split(/(\s+)/);
   t.innerHTML=parts.map((c,i)=>/^\s+$/.test(c)?c:`<span class="ch" style="animation-delay:${(1.9+i*(lang==="en"?.05:.18)).toFixed(2)}s">${c}</span>`).join("");
-  let done=false;const end=()=>{if(done)return;done=true;clearTimeout(tm);it.classList.add("go");setTimeout(()=>it.hidden=true,1100)};
-  const tm=setTimeout(end,5600);
-  it.addEventListener("click",end);addEventListener("keydown",e=>{if(!it.hidden&&(e.key==="Escape"||e.key===" "))end()});})();
-// welcome screen on every visit
-(()=>{const w=document.getElementById("welcome");
-  if(sessionStorage.getItem("chSkipWelcome")){sessionStorage.removeItem("chSkipWelcome");w.hidden=true;document.body.classList.remove("locked");return}
-  const close=()=>{if(w.classList.contains("out"))return;w.classList.add("out");document.body.classList.remove("locked");setTimeout(()=>w.hidden=true,700)};
-  w.querySelector(".enter").onclick=close;
-  addEventListener("keydown",e=>{if(!w.hidden&&(e.key==="Enter"||e.key==="Escape"))close()})})();
+  let done=false;const end=()=>{if(done)return;done=true;it.classList.add("go");document.body.classList.remove("locked");setTimeout(()=>it.hidden=true,1100)};
+  it.querySelector(".enter").addEventListener("click",end);
+  addEventListener("keydown",e=>{if(!it.hidden&&(e.key==="Enter"||e.key==="Escape"))end()});})();
 
 </script>
 </body>
