@@ -123,6 +123,13 @@ body.menu-open{overflow:hidden}
 .band small{display:block;color:#bfe0dc;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .band b{font-size:22px}
 .band .btn{background:#fff;color:var(--teal)}
+.band .team{display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
+.band .sup{display:flex;align-items:center;gap:14px;padding-inline-start:40px;border-inline-start:1px solid rgba(255,255,255,.3)}
+.band .sup img{height:46px;width:auto;display:block}
+@media(max-width:600px){.band .sup{padding-inline-start:0;border:0}}
+.d-sup{display:block;height:34px;width:auto;margin-top:8px}
+footer .f-sup{display:inline-flex;align-items:center;gap:10px;margin-top:12px}
+footer .f-sup img{height:30px;width:auto}
 body.home footer{display:none}
 /* page head */
 .phead{padding:34px 0 10px}
@@ -231,7 +238,7 @@ body.locked #mute{display:none}
     <div class="feature"><a class="f-img" href="#sheets" style="background:#fff"><img src="img/sheets/03.jpg" alt="" loading="lazy" style="object-fit:contain;padding:12px"></a>
       <div class="f-txt"><div class="num">03</div><h3 data-t>Final Sheets</h3><p data-t>Site plan, floor plans, sections, elevations and exploded view of the final design.</p><span class="meta" id="c-sh"></span><a class="btn" href="#sheets" data-t>View</a></div></div>
   </div>
-  <div class="band"><div class="wrap"><div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div><a class="btn" href="#interior" data-t>Take the tour</a></div></div>
+  <div class="band"><div class="wrap"><div class="team"><div><small data-t>Prepared by</small><b data-t>Arch. Muhammad Mudhafer</b></div><div class="sup"><div><small data-t>Supervised by</small><img src="img/supervisor-logo-white.png" alt="Supervising company logo"></div></div></div><a class="btn" href="#interior" data-t>Take the tour</a></div></div>
 </section>
 
 <section class="page" id="p-exterior"><div class="wrap">
@@ -250,7 +257,7 @@ body.locked #mute{display:none}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span data-t>Prepared by</span> <b data-t>Arch. Muhammad Mudhafer</b></div></footer>
+<footer><div class="wrap"><span data-t>Prepared by</span> <b data-t>Arch. Muhammad Mudhafer</b><br><span class="f-sup"><span data-t>Supervised by</span><img src="img/supervisor-logo.png" alt="Supervising company logo"></span></div></footer>
 
 <div id="drawer-shade" hidden></div>
 <aside id="drawer" aria-label="Site menu" aria-hidden="true">
@@ -267,7 +274,7 @@ body.locked #mute{display:none}
       </ul>
     </li>
   </ul>
-  <p class="d-foot"><span data-t>Cancer Hospital</span> · <span data-t>Erbil</span><br><span data-t>Prepared by</span> <span data-t>Arch. Muhammad Mudhafer</span></p>
+  <p class="d-foot"><span data-t>Cancer Hospital</span> · <span data-t>Erbil</span><br><span data-t>Prepared by</span> <span data-t>Arch. Muhammad Mudhafer</span><br><span data-t>Supervised by</span><img class="d-sup" src="img/supervisor-logo.png" alt="Supervising company logo"></p>
 </aside>
 <div class="lb" id="lb"><img alt=""><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><button class="n" aria-label="Next">›</button><div class="c"></div></div>
 
@@ -278,7 +285,7 @@ const I18N={
   "Explore the Project":"سەیری پڕۆژەکە بکە","Choose a section to see the design renders.":"بەشێک هەڵبژێرە بۆ بینینی وێنەکانی دیزاین.",
   "← Home":"→ سەرەکی","Aerial views and entrances of the hospital.":"دیمەنی ئاسمانی و دەروازەکانی نەخۆشخانە.","Erbil · Oncology Centre":"هەولێر · سەنتەری شێرپەنجە","Departments":"بەشەکان","Every space was designed around calm, light and natural materials.":"هەموو شوێنێک بە ئارامی، ڕووناکی و کەرەستەی سروشتی دیزاین کراوە.","Design renders":"وێنەکانی دیزاین","Final Sheets":"شیتی فاینەڵ","Site plan, floor plans, sections, elevations and exploded view of the final design.":"سایت پلان، پلانی نهۆمەکان، سێکشن، ئیلیڤەیشن و ئێکسپلۆدێد ڤیوی دیزاینی کۆتایی.","Sections":"سێکشنەکان","Site Plan":"سایت پلان","Floor Plans":"پلانی نهۆمەکان","Exploded View":"ئێکسپلۆدێد ڤیو","sheets":"شیت","View":"بینین","Take the tour":"دەست بە گەشتەکە بکە",
   "Lobby, clinics, treatment and support spaces.":"هۆڵی چوونەژوورەوە، کلینیکەکان، بەشەکانی چارەسەر و خزمەتگوزاری.",
-  "Prepared by":"ئامادەکراوە لەلایەن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
+  "Prepared by":"ئامادەکراوە لەلایەن","Supervised by":"سەرپەرشتیکراوە لەلایەن","All":"هەمووی","Aerial":"ئاسمانی","Entrances":"دەروازەکان","Elevations":"ڕووکارەکان",
   "Lobby & Reception":"هۆڵ و پێشوازی","Clinics":"کلینیکەکان","Emergency":"فریاکەوتن","Chemotherapy":"کیمیاوی","Radiotherapy":"تیشک","Laboratory":"تاقیگە","Physiotherapy":"چارەسەری سروشتی",
   "renders":"وێنە","Welcome":"بەخێربێن","Erbil":"هەولێر","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"سوپاس بۆ سەردانەکەت. گەشتێک بکە بە دیزاینی دەرەوە و ناوەوەی نەخۆشخانەکەدا.","Enter the site":"چوونە ناو سایت"},
  ar:{"Cancer Hospital":"مستشفى السرطان","Arch. Muhammad Mudhafer":"المعماري محمد مظفر","Home":"الرئيسية","Exterior":"الخارج","Interior":"الداخل",
@@ -286,7 +293,7 @@ const I18N={
   "Explore the Project":"استكشف المشروع","Choose a section to see the design renders.":"اختر قسماً لمشاهدة صور التصميم.",
   "← Home":"→ الرئيسية","Aerial views and entrances of the hospital.":"مناظر جوية ومداخل المستشفى.","Erbil · Oncology Centre":"أربيل · مركز الأورام","Departments":"الأقسام","Every space was designed around calm, light and natural materials.":"صُمّم كل فضاء على أساس الهدوء والضوء والمواد الطبيعية.","Design renders":"صور التصميم","Final Sheets":"اللوحات النهائية","Site plan, floor plans, sections, elevations and exploded view of the final design.":"المخطط العام ومخططات الطوابق والمقاطع والواجهات والمنظور التفكيكي للتصميم النهائي.","Sections":"المقاطع","Site Plan":"المخطط العام","Floor Plans":"مخططات الطوابق","Exploded View":"المنظور التفكيكي","sheets":"لوحة","View":"عرض","Take the tour":"ابدأ الجولة",
   "Lobby, clinics, treatment and support spaces.":"الردهة والعيادات وأقسام العلاج والخدمات.",
-  "Prepared by":"إعداد","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
+  "Prepared by":"إعداد","Supervised by":"بإشراف","All":"الكل","Aerial":"جوي","Entrances":"المداخل","Elevations":"الواجهات",
   "Lobby & Reception":"الردهة والاستقبال","Clinics":"العيادات","Emergency":"الطوارئ","Chemotherapy":"العلاج الكيميائي","Radiotherapy":"العلاج الإشعاعي","Laboratory":"المختبر","Physiotherapy":"العلاج الطبيعي",
   "renders":"صورة","Welcome":"أهلاً وسهلاً","Erbil":"أربيل","Thank you for visiting. Take a tour of the hospital's exterior and interior design.":"شكراً لزيارتك. تجوّل في التصميم الخارجي والداخلي للمستشفى.","Enter the site":"ادخل إلى الموقع"}
 };
